@@ -37,11 +37,10 @@ jobs:
           cache: "npm"
 
       - name: Configurar Java (o Android precisa dele para compilar)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "21"
-          cache: "gradle"
 
       - name: Instalar as dependências do projeto (package.json)
         run: npm ci
