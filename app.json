@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "KM do Pai",
+    "slug": "km-do-pai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#0B0E14",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": ["location"],
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "O KM do Pai usa sua localização, mesmo com o app fechado, para contar automaticamente os quilômetros rodados.",
+        "NSLocationWhenInUseUsageDescription": "O KM do Pai usa sua localização para contar os quilômetros rodados."
+      }
+    },
+    "android": {
+      "package": "com.kmdopai.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0E14",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "O KM do Pai precisa da sua localização, inclusive em segundo plano, para contar automaticamente os quilômetros rodados, mesmo com o app fechado ou a tela bloqueada.",
+          "locationWhenInUsePermission": "O KM do Pai usa sua localização para contar os quilômetros rodados.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0E14",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain"
+        }
+      ]
+    ]
+  }
+}

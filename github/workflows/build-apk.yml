@@ -1,0 +1,68 @@
+name: Gerar APK do KM do Pai
+
+# Como usar:
+#   1) Suba este projeto para um repositório no GitHub.
+#   2) Vá na aba "Actions" do repositório.
+#   3) Escolha "Gerar APK do KM do Pai" e clique em "Run workflow".
+#      (Também roda sozinho a cada envio para a branch "main".)
+#   4) Quando terminar (ícone verde), abra essa execução e baixe o arquivo
+#      .zip em "Artifacts" -> "km-do-pai-apk". Dentro dele está o .apk.
+#
+# Esse workflow faz, do zero, exatamente o que você faria no seu próprio
+# computador: instala as dependências, gera a parte nativa do Android
+# (pasta android/, que não fica guardada no repositório) e manda o Gradle
+# (ferramenta oficial do Android) compilar o .apk de verdade.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Configurar Java (o Android precisa dele para compilar)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+          cache: "gradle"
+
+      - name: Instalar as dependências do projeto (package.json)
+        run: npm ci
+
+      - name: Gerar a parte nativa do Android (expo prebuild)
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Usar sempre a mesma chave de assinatura (ver android-signing/README.md)
+        run: cp android-signing/debug.keystore android/app/debug.keystore
+
+      - name: Garantir que o Gradle pode ser executado
+        run: chmod +x android/gradlew
+
+      - name: Compilar o APK (gradlew assembleRelease)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Publicar o APK gerado (fica em "Artifacts" desta execução)
+        uses: actions/upload-artifact@v4
+        with:
+          name: km-do-pai-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
